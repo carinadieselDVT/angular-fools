@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { NameService } from '../../services/name-services';
 import { Router } from '@angular/router';
+import { PrankCard } from '../prank-card/prank-card';
 
 @Component({
   selector: 'app-pick-aprank',
-  imports: [],
+  imports: [PrankCard],
   templateUrl: './pick-aprank.html',
   styleUrl: './pick-aprank.css',
 })

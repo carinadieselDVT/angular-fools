@@ -4,7 +4,7 @@ import { WelcomeScreen } from './components/welcome-screen/welcome-screen';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, WelcomeScreen],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
