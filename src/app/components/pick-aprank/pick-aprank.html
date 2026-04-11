@@ -1,0 +1,15 @@
+<div class="page-container">
+  @if (randomName) {
+    <h3>Welcome {{ randomName }}</h3>
+  } @else {
+    <p>Oops 🫢 please refresh page</p>
+  }
+
+  <!-- Pick your suprise -->
+  <!-- 3 x boxes with suprises -->
+  <div class="box-view">
+    <app-prank-card title="One"></app-prank-card>
+    <app-prank-card title="Two"></app-prank-card>
+    <app-prank-card title="Three"></app-prank-card>
+  </div>
+</div>

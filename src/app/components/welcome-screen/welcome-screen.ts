@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatFormField, MatInputModule } from '@angular/material/input';
+import { Router } from '@angular/router';
+import { NameService } from '../../services/name-services';
 
 @Component({
   selector: 'app-welcome-screen',
@@ -13,9 +15,13 @@ import { MatFormField, MatInputModule } from '@angular/material/input';
 export class WelcomeScreen {
   nameForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private nameService: NameService,
+  ) {
     this.nameForm = this.fb.group({
-      name: [''],
+      name: ['', Validators.required],
     });
   }
 
@@ -24,11 +30,12 @@ export class WelcomeScreen {
       const name = this.nameForm.value.name;
 
       console.log('Name entered:', name);
+      const randomName = this.nameService.pickRandomName();
 
       // Reset form because we won't be storing the name 🤫
       this.nameForm.reset();
 
-      // TODO: Next up,move to next screen
+      this.router.navigate(['/pick-a-prank']);
     }
   }
 }
