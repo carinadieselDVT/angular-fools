@@ -16,5 +16,9 @@ export class PickAPrank {
     private router: Router,
   ) {
     this.randomName = this.nameService.getRandomName();
+    // Return to welcome screen if no user name. Prevents user from attempting to refresh page
+    if (!this.randomName) {
+      this.router.navigate(['/']);
+    }
   }
 }

@@ -1,5 +1,10 @@
 <div>
-  <h3>Welcome {{ randomName }}</h3>
+  @if (randomName) {
+    <h3>Welcome {{ randomName }}</h3>
+  } @else {
+    <p>Oops 🫢 please refresh page</p>
+  }
+
   <!-- Pick your suprise -->
   <!-- 3 x boxes with suprises -->
 </div>
