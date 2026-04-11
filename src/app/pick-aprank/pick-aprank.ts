@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import mockNames from './mockData.json';
 
 @Component({
   selector: 'app-pick-aprank',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './pick-aprank.html',
   styleUrl: './pick-aprank.css',
 })
-export class PickAPrank {}
+export class PickAPrank {
+  names = mockNames;
+}
