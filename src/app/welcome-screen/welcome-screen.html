@@ -1,0 +1,9 @@
+<form [formGroup]="nameForm" (ngSubmit)="onSubmit()" class="name-form">
+  <h2>Hello there👋, please enter your name</h2>
+  <mat-form-field appearance="outline">
+    <mat-label>Your Name</mat-label>
+    <input matInput formControlName="name" required />
+  </mat-form-field>
+
+  <button matButton="filled" color="primary" type="submit">Submit</button>
+</form>
