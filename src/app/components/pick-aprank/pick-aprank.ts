@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { NameService } from '../../services/name-services';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-pick-aprank',
@@ -6,4 +8,13 @@ import { Component } from '@angular/core';
   templateUrl: './pick-aprank.html',
   styleUrl: './pick-aprank.css',
 })
-export class PickAPrank {}
+export class PickAPrank {
+  randomName: string | null = null;
+
+  constructor(
+    private nameService: NameService,
+    private router: Router,
+  ) {
+    this.randomName = this.nameService.getRandomName();
+  }
+}

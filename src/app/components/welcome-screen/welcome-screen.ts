@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatFormField, MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
+import { NameService } from '../../services/name-services';
 
 @Component({
   selector: 'app-welcome-screen',
@@ -17,6 +18,7 @@ export class WelcomeScreen {
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private nameService: NameService,
   ) {
     this.nameForm = this.fb.group({
       name: ['', Validators.required],
@@ -28,6 +30,7 @@ export class WelcomeScreen {
       const name = this.nameForm.value.name;
 
       console.log('Name entered:', name);
+      const randomName = this.nameService.pickRandomName();
 
       // Reset form because we won't be storing the name 🤫
       this.nameForm.reset();

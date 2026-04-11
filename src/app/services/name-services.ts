@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
-export class NameServices {
+export class NameService {
   private names: string[] = [
     'Ava',
     'Noah',
