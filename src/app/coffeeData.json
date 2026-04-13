@@ -1,0 +1,34 @@
+{
+  "warm_beverages": [
+    {
+      "name": "Hot Chocolate",
+      "description": "A rich and creamy chocolate-flavored drink served warm.",
+      "add_ons": ["marshmallows", "whipped cream", "caramel drizzle", "peppermint syrup"],
+      "image": "assets/images/hot-chocolate.jpg"
+    },
+    {
+      "name": "Chai Latte",
+      "description": "A spiced tea blended with steamed milk for a warm, aromatic drink.",
+      "add_ons": ["extra cinnamon", "vanilla syrup", "honey", "oat milk"],
+      "image": "assets/images/latte.jpg"
+    },
+    {
+      "name": "Coffee",
+      "description": "A bold and energizing brewed drink made from roasted coffee beans.",
+      "add_ons": ["milk", "cream", "sugar", "flavored syrups"],
+      "image": "assets/images/coffee.jpg"
+    },
+    {
+      "name": "Cappuccino",
+      "description": "An espresso-based drink topped with steamed milk and foam.",
+      "add_ons": ["chocolate powder", "cinnamon", "extra foam", "vanilla syrup"],
+      "image": "assets/images/cappucino.jpg"
+    },
+    {
+      "name": "Green Tea",
+      "description": "A light and refreshing tea known for its subtle flavor and health benefits.",
+      "add_ons": ["lemon", "honey", "mint leaves", "ginger"],
+      "image": "assets/images/green-tea.jpg"
+    }
+  ]
+}

@@ -4,11 +4,12 @@ import { MatCardModule } from '@angular/material/card';
 import { DodgeDirective } from '../../directives/dodge.directive';
 
 @Component({
-  selector: 'app-prank-card',
+  selector: 'app-beverage-card',
   imports: [MatCardModule, MatButtonModule, DodgeDirective, DodgeDirective],
-  templateUrl: './prank-card.html',
-  styleUrl: './prank-card.css',
+  templateUrl: './beverage-card.html',
+  styleUrl: './beverage-card.css',
 })
-export class PrankCard {
-  @Input() title: string = 'One';
+export class BeverageCard {
+  @Input() title: string = '';
+  @Input() imageUrl!: string;
 }

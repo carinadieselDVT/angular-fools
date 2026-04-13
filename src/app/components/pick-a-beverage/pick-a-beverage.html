@@ -1,0 +1,12 @@
+<div class="page-container">
+  @if (randomName) {
+    <h3>Welcome {{ randomName }}</h3>
+  } @else {
+    <p>Oops 🫢 please refresh page</p>
+  }
+  <div class="box-view">
+    @for (beverage of beverages; track beverage.name) {
+      <app-beverage-card [title]="beverage.name" [imageUrl]="beverage.image"></app-beverage-card>
+    }
+  </div>
+</div>

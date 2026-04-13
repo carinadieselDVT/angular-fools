@@ -7,10 +7,11 @@ import { Router } from '@angular/router';
 import { NameService } from '../../services/name-services';
 
 @Component({
+  standalone: true,
   selector: 'app-welcome-screen',
   imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './welcome-screen.html',
-  styleUrl: './welcome-screen.css',
+  styleUrls: ['./welcome-screen.css'],
 })
 export class WelcomeScreen {
   nameForm: FormGroup;
@@ -35,7 +36,7 @@ export class WelcomeScreen {
       // Reset form because we won't be storing the name 🤫
       this.nameForm.reset();
 
-      this.router.navigate(['/pick-a-prank']);
+      this.router.navigate(['/pick-a-beverage']);
     }
   }
 }
