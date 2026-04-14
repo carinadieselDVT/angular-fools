@@ -1,9 +1,9 @@
 <mat-card class="example-card" appearance="outlined">
   <mat-card-header>
-    <mat-card-title>{{ title }}</mat-card-title>
+    <mat-card-title>{{ beverage.name }}</mat-card-title>
   </mat-card-header>
-  <img mat-card-image [src]="imageUrl" alt="Coffee" />
+  <img mat-card-image [src]="beverage.image" alt="Coffee" />
   <mat-card-actions class="button">
-    <button matButton="filled" appDodge>Select</button>
+    <button matButton="elevated" (click)="openDialog('10000ms', '15000ms')" appDodge>Select</button>
   </mat-card-actions>
 </mat-card>

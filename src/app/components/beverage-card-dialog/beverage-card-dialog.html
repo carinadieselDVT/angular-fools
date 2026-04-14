@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Select your Add-ons</h2>
+<mat-dialog-content>
+  <!-- Add ons selected -->
+  <section class="example-section">
+    @for (addOn of data.addOns; track addOn) {
+      <mat-checkbox [checked]="visualChecked[addOn]" [disabled]="!isDialogOpen" (change)="onAddOnChange(addOn, $event.checked)">{{ addOn }}</mat-checkbox>
+    }
+  </section>
+  <!-- Add ons displayed -->
+  <section class="example-section">
+    <h4>You chose:</h4>
+    <ul>
+      @for (addOn of data.addOns; track addOn) {
+        @if (addOnsForm.get(addOn)?.value) {
+          <li>{{ addOn }}</li>
+        }
+      }
+    </ul>
+  </section>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

@@ -3,11 +3,12 @@ import { NameService } from '../../services/name-services';
 import { Router } from '@angular/router';
 import { BeverageCard } from '../beverage-card/beverage-card';
 import { BeverageService } from '../../services/beverage-service';
+import { MatSpinner } from '@angular/material/progress-spinner';
 
 @Component({
   standalone: true,
   selector: 'app-pick-a-beverage',
-  imports: [BeverageCard],
+  imports: [BeverageCard, MatSpinner],
   templateUrl: './pick-a-beverage.html',
   styleUrls: ['./pick-a-beverage.css'],
 })

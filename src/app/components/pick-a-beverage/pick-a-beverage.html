@@ -5,8 +5,14 @@
     <p>Oops 🫢 please refresh page</p>
   }
   <div class="box-view">
-    @for (beverage of beverages; track beverage.name) {
-      <app-beverage-card [title]="beverage.name" [imageUrl]="beverage.image"></app-beverage-card>
+    @defer (when beverages.length > 0) {
+      @for (beverage of beverages; track beverage.name) {
+        <app-beverage-card [beverage]="beverage"></app-beverage-card>
+      }
+    } @placeholder {
+      <p>Beverages incoming,please hold</p>
+    } @loading {
+      <mat-spinner></mat-spinner>
     }
   </div>
 </div>
