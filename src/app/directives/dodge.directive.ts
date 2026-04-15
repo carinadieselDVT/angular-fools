@@ -25,6 +25,6 @@ export class DodgeDirective {
     // Returns to default state after 3 seconds
     setTimeout(() => {
       this.renderer.setStyle(this.el.nativeElement, 'transform', 'translate(0, 0)');
-    }, 300);
+    }, 1000);
   }
 }

@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import {
   MatDialogTitle,
@@ -6,9 +13,16 @@ import {
   MatDialogActions,
   MatDialogClose,
   MAT_DIALOG_DATA,
+  MatDialogRef,
 } from '@angular/material/dialog';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-beverage-card-dialog',
@@ -27,26 +41,54 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 })
 export class BeverageCardDialog implements OnInit {
   readonly data = inject(MAT_DIALOG_DATA);
-  private readonly formBuilder = inject(FormBuilder);
-
-  readonly addOnsForm = this.formBuilder.group({});
-
-  // Visually checked add ons,heehee
-  visualChecked: { [key: string]: boolean } = {};
+  private readonly dialogRef = inject(MatDialogRef);
+  addOns = signal<Record<string, boolean>>({});
+  visualChecked = signal<Record<string, string>>({});
 
   ngOnInit() {
-    // Loop over and add form controls for each add on.
+    const real: Record<string, boolean> = {};
+    const visual: Record<string, string> = {};
+
     this.data.addOns.forEach((addOn: string) => {
-      this.addOnsForm.addControl(addOn, this.formBuilder.control(false));
-      this.visualChecked[addOn] = false;
+      // Values should initially be false,can change on next iteration
+      real[addOn] = false;
+      visual[addOn] = addOn;
     });
+
+    this.addOns.set(real);
+    this.visualChecked.set(visual);
   }
-  // Everytime checkbox is checked,randomise which items were visually checked. Because annoying the user is fun
-  // Doesn't work as planned currently
   onAddOnChange(addOn: string, checked: boolean) {
-    this.addOnsForm.get(addOn)?.setValue(checked); // Get which checkbox was physically checked
-    this.visualChecked[addOn] = false; // Uncheck above checkbox visually
-    const randomAddOn = this.data.addOns[Math.floor(Math.random() * this.data.addOns.length)]; // Randomly choose which checkbox was visually checked
-    this.visualChecked[randomAddOn] = checked;
+    // Storing real value
+    this.addOns.update((state) => ({
+      ...state,
+      [addOn]: checked,
+    }));
+
+    // Prank logic
+    const all = Object.keys(this.addOns());
+
+    const randomTarget = all[Math.floor(Math.random() * all.length)];
+
+    this.visualChecked.update((check) => ({
+      ...check,
+      [addOn]: randomTarget,
+    }));
+  }
+  isVisuallyChecked(addOn: string): boolean {
+    const visual = this.visualChecked();
+    const real = this.addOns();
+    // Is there  any real selected item that is currently pretending to belong to this checkbox
+    return Object.keys(visual).some((key) => visual[key] === addOn && real[key]);
+  }
+
+  hasSelection = computed(() => {
+    // Has any checkbox returned true
+    return Object.values(this.addOns()).some((value) => value);
+  });
+
+  onSubmit(): void {
+    // Close and send data.
+    this.dialogRef.close(this.addOns());
   }
 }

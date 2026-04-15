@@ -1,18 +1,25 @@
 <div class="page-container">
-  @if (randomName) {
-    <h3>Welcome {{ randomName }}</h3>
+  @if (orderSubmitted) {
+    <app-spilled></app-spilled>
   } @else {
-    <p>Oops 🫢 please refresh page</p>
-  }
-  <div class="box-view">
-    @defer (when beverages.length > 0) {
-      @for (beverage of beverages; track beverage.name) {
-        <app-beverage-card [beverage]="beverage"></app-beverage-card>
-      }
-    } @placeholder {
-      <p>Beverages incoming,please hold</p>
-    } @loading {
-      <mat-spinner></mat-spinner>
+    @if (randomName) {
+      <h3>Welcome {{ randomName }}</h3>
+    } @else {
+      <p>Oops 🫢 please refresh page</p>
     }
-  </div>
+    <div class="box-view">
+      @defer (when beverages.length > 0) {
+        @for (beverage of beverages; track beverage.name) {
+          <app-beverage-card
+            [beverage]="beverage"
+            (orderSubmitted)="onOrderSubmitted()"
+          ></app-beverage-card>
+        }
+      } @placeholder {
+        <p>Beverages incoming,please hold</p>
+      } @loading {
+        <mat-spinner></mat-spinner>
+      }
+    </div>
+  }
 </div>

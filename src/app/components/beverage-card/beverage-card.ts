@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Input,
+  Output,
+  EventEmitter,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { DodgeDirective } from '../../directives/dodge.directive';
@@ -14,15 +21,22 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class BeverageCard {
   @Input() beverage!: any;
+  @Output() orderSubmitted = new EventEmitter<any>();
 
-  readonly dialog = inject(MatDialog); // Service to open material dialog
+  readonly dialog = inject(MatDialog); // Service to open material dialog and access the observable
 
   openDialog(enterAnimationDuration: string, exitAnimationDuration: string): void {
-    this.dialog.open(BeverageCardDialog, {
+    const dialogRef = this.dialog.open(BeverageCardDialog, {
       width: '600px',
       enterAnimationDuration,
       exitAnimationDuration,
       data: { addOns: this.beverage.add_ons },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.orderSubmitted.emit(result);
+      }
     });
   }
 }
