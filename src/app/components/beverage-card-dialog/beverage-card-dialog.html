@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>Select your Add-ons</h2>
+
+<mat-dialog-content>
+  <!-- Fake -->
+  <section class="example-section">
+    @for (addOn of data.addOns; track addOn) {
+      <mat-checkbox
+        [checked]="isVisuallyChecked(addOn)"
+        (change)="onAddOnChange(addOn, $event.checked)"
+      >
+        <!-- onAddOnChange(addOn: string, checked: boolean) -->
+        {{ addOn }}
+      </mat-checkbox>
+    }
+  </section>
+
+  <!-- Real -->
+  <section class="example-section">
+    <h4>You chose:</h4>
+
+    <ul>
+      @for (addOn of data.addOns; track addOn) {
+        @if (addOns()[addOn]) {
+          <li>{{ addOn }}</li>
+        }
+      }
+    </ul>
+  </section>
+  @if (!hasSelection()) {
+    <p style="color: red">Please select at least one add-on</p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="onSubmit()" [disabled]="!hasSelection()">Submit</button>
+  <button mat-button mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

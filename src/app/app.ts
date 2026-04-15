@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { WelcomeScreen } from './components/welcome-screen/welcome-screen';
 
 @Component({
+  standalone: true,
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrls: ['./app.css'],
 })
 export class App {
   protected readonly title = signal('angular-fools');

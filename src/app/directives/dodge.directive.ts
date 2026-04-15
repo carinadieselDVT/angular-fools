@@ -9,7 +9,7 @@ export class DodgeDirective {
     private renderer: Renderer2, // Avoids direct DOM manipulation
   ) {}
 
-  // Set the transition once, not on every hover
+  // Set the transition once on page load,not on every hover
   ngOnInit() {
     this.renderer.setStyle(this.el.nativeElement, 'transition', 'transform 0.2s ease');
   }
@@ -25,6 +25,6 @@ export class DodgeDirective {
     // Returns to default state after 3 seconds
     setTimeout(() => {
       this.renderer.setStyle(this.el.nativeElement, 'transform', 'translate(0, 0)');
-    }, 300);
+    }, 1000);
   }
 }

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PrankCard } from './prank-card';
+import { BeverageCardDialog } from './beverage-card-dialog';
 
-describe('PrankCard', () => {
-  let component: PrankCard;
-  let fixture: ComponentFixture<PrankCard>;
+describe('BeverageCardDialog', () => {
+  let component: BeverageCardDialog;
+  let fixture: ComponentFixture<BeverageCardDialog>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PrankCard],
+      imports: [BeverageCardDialog],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PrankCard);
+    fixture = TestBed.createComponent(BeverageCardDialog);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
